@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PHARMA AI - Premium Edition</title>
+    <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --grad-blue: linear-gradient(135deg, #00f2ff 0%, #0070ff 100%);
+            --grad-purple: linear-gradient(135deg, #bc13fe 0%, #7000ff 100%);
+            --bg: #000000;
+            --glass-blue: linear-gradient(180deg, rgba(0, 242, 255, 0.15) 0%, rgba(0, 112, 255, 0.05) 100%);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; border-radius: inherit; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0; background: var(--bg); color: #fff; 
+            display: flex; justify-content: center; min-height: 100vh; 
+        }
+        
+        .app-shell { width: 100%; max-width: 950px; padding: 40px 20px; text-align: center; }
+
+        /* LOGO */
+        .logo-main { 
+            font-size: clamp(3.8rem, 18vw, 7.5rem); 
+            font-weight: 800; 
+            background: var(--grad-blue); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            letter-spacing: -5px; line-height: 0.8; margin: 0;
+        }
+        .logo-description {
+            max-width: 700px; margin: 25px auto 50px;
+            font-size: 1.1rem; color: #777; font-weight: 500;
+        }
+
+        /* CARD */
+        .app-card { 
+            background: rgba(15, 15, 15, 0.6); border-radius: 50px; 
+            padding: 45px 25px; border: 1px solid rgba(255,255,255,0.05); 
+            margin-bottom: 35px; backdrop-filter: blur(20px);
+        }
+
+        /* INPUT EVOLUTO */
+        .input-wrapper { margin-bottom: 25px; position: relative; }
+        .field-label { 
+            font-weight: 800; font-size: 1.4rem; color: #00f2ff; 
+            margin-bottom: 15px; display: block; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .field-app {
+            width: 100%; padding: 35px; background: #000; 
+            border: 4px solid #1a1a1a; border-radius: 40px;
+            color: #fff; font-size: 2rem; font-weight: 800; outline: none; 
+            transition: 0.4s; text-align: center;
+            box-shadow: 0 0 0 0 rgba(0, 242, 255, 0);
+        }
+        .field-app:focus { 
+            border-color: #00f2ff; 
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* TASTO SCHEDA RAPIDA */
+        .btn-quick-info {
+            width: 100%; padding: 22px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.03); color: #aaa;
+            font-size: 1rem; font-weight: 700; text-transform: uppercase;
+            cursor: pointer; margin-bottom: 35px; transition: 0.3s;
+        }
+        .btn-quick-info:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+        /* PULSANTI SPECIFICHE - DESIGN MODERNO */
+        .action-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+        .action-row::-webkit-scrollbar { display: none; }
+
+        .btn-app {
+            flex: 1; min-width: 170px; padding: 40px 15px; 
+            border-radius: 40px; border: 1px solid rgba(0, 242, 255, 0.2); cursor: pointer;
+            background: var(--glass-blue); position: relative;
+            display: flex; flex-direction: column; align-items: center; gap: 15px;
+            transition: 0.3s; overflow: hidden;
+        }
+        .btn-app:hover { 
+            background: var(--grad-blue); 
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 112, 255, 0.3);
+        }
+        .btn-app svg { 
+            width: 65px; height: 65px; 
+            fill: url(#blueGrad); 
+            transition: 0.3s;
+        }
+        .btn-app:hover svg { fill: #fff; }
+        .btn-label { 
+            font-size: 1.1rem; font-weight: 800; text-transform: uppercase; 
+            background: var(--grad-blue); -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; transition: 0.3s;
+        }
+        .btn-app:hover .btn-label { -webkit-text-fill-color: #fff; }
+
+        /* TASTI SINTOMI E FARMACIA */
+        .btn-ai-giant {
+            width: 100%; padding: 45px; border-radius: 40px; border: none; 
+            background: var(--grad-purple); color: #fff; 
+            font-size: 1.6rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-pharmacy { 
+            width: 100%; padding: 35px; background: transparent; border: 3px solid #333; 
+            border-radius: 40px; color: #fff; font-size: 1.3rem; font-weight: 800; cursor: pointer; 
+            transition: 0.3s;
+        }
+        .btn-pharmacy:hover { border-color: #00f2ff; color: #00f2ff; }
+
+        /* DISCLAIMER PICCOLO */
+        .disclaimer-small {
+            margin-top: 20px; text-align: center;
+            color: #555; font-weight: 600; font-size: 0.75rem;
+            line-height: 1.4; padding: 0 40px; text-transform: uppercase;
+        }
+
+        .modal-overlay {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.98); display: none;
+            justify-content: center; align-items: center; z-index: 9999;
+        }
+        .modal-content {
+            background: #0d0d0d; width: 90%; max-width: 550px;
+            padding: 50px; border-radius: 50px; border: 1px solid #00f2ff;
+        }
+    </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+    <stop offset="100%" style="stop-color:#0070ff;stop-opacity:1" />
+  </linearGradient>
+</svg>
+
+<div class="app-shell">
+    <div class="logo-header">
+        <h1 class="logo-main">PHARMA AI</h1>
+        <p class="logo-description">Analisi clinica avanzata per farmaci e sintomi fisici.</p>
+    </div>
+
+    <div class="app-card">
+        <div class="input-wrapper">
+            <label class="field-label">🔍 Cerca Farmaco</label>
+            <input type="text" id="drugInput" class="field-app" placeholder="Inserisci nome...">
+        </div>
+
+        <button class="btn-quick-info" onclick="openDoc('RIASSUNTO')">
+            Info Generiche e Utilizzo Comune
+        </button>
+
+        <div class="action-row">
+            <button class="btn-app" onclick="openDoc('DOSAGGIO')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                <span class="btn-label">Dosaggio</span>
+            </button>
+            <button class="btn-app" onclick="openDoc('CHIMICA')">
+                <svg viewBox="0 0 24 24"><path d="M20.8 18.4L15 5.4V3h-4v2.4L4.2 18.4c-.4.8.2 1.6 1 1.6h15.6c.8 0 1.4-.8 1-1.6z"/></svg>
+                <span class="btn-label">Chimica</span>
+            </button>
+            <button class="btn-app" onclick="openDoc('USO')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="btn-label">Utilizzo</span>
+            </button>
+            <button class="btn-app" onclick="openDoc('WARNING')">
+                <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/></svg>
+                <span class="btn-label">Effetti</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-card" style="border-color: rgba(188, 19, 254, 0.2);">
+        <label class="field-label" style="color: #bc13fe; margin-bottom: 20px; display: block;">Analisi Malessere</label>
+        <input type="text" id="symptomInput" class="field-app" style="border-color: #222;" placeholder="Cosa senti?">
+        <button class="btn-ai-giant" style="margin-top: 30px;" onclick="runAI()">Analizza con AI</button>
+    </div>
+
+    <button class="btn-pharmacy" onclick="toggleModal(true)">📍 FARMACIE DI TURNO APERTE</button>
+
+    <div class="disclaimer-small">
+        <b>Attenzione:</b> Le informazioni fornite hanno scopo puramente didattico. 
+        Non sostituiscono il medico. In caso di emergenza chiama il 112.
+    </div>
+
+    <div style="margin-top: 50px; color: #222; font-weight: 800; font-size: 0.8rem;">© 2026 PHARMA AI</div>
+</div>
+
+<div id="pModal" class="modal-overlay" onclick="toggleModal(false)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h2 style="color:#00f2ff; margin-bottom: 30px;">DOVE CERCARE?</h2>
+        <input type="text" id="gInput" class="field-app" style="font-size: 1.5rem;" placeholder="Città o CAP">
+        <button class="btn-ai-giant" style="background: var(--grad-blue); color: #000; margin-top: 30px;" onclick="doSearch()">CERCA ORA</button>
+    </div>
+</div>
+
+<script>
+    const KEY = "AIzaSyBNY7T4qyDopYotolpaQY9QjQXgLOGvW_Q";
+
+    function openDoc(t) {
+        const d = document.getElementById('drugInput').value.trim() || "Farmaco";
+        const win = window.open("", "_blank");
+        win.document.write(`
+            <html><head><title>${t}</title><script src="https://documentcloud.adobe.com/view-sdk/main.js"><\/script></head>
+            <body style="margin:0; background:#000;"><div id="v" style="height:100vh;"></div>
+            <script>document.addEventListener("adobe_dc_view_sdk.ready",function(){
+                var v=new AdobeDC.View({clientId:"${KEY}",divId:"v"});
+                v.previewFile({content:{location:{url:"https://documentservices.adobe.com/view-sdk-demo/PDFs/Bodea%20Brochure.pdf"}},metaData:{fileName:"${t}_${d}.pdf"}},{embedMode:"FULL_WINDOW"});
+            });<\/script></body></html>
+        `);
+    }
+
+    function runAI() {
+        const s = document.getElementById('symptomInput').value;
+        if(!s) return;
+        const win = window.open("", "_blank");
+        win.document.write(`<body style="background:#000;color:#fff;padding:50px;text-align:center;"><h1>Analisi AI: ${s}</h1><p>Consultare un medico.</p></body>`);
+    }
+
+    function toggleModal(s) { document.getElementById('pModal').style.display = s ? 'flex' : 'none'; }
+    function doSearch() {
+        const l = document.getElementById('gInput').value;
+        if(l) window.open("https://www.google.it/maps/search/farmacie+di+turno+aperte+a+" + encodeURIComponent(l), "_blank");
+        toggleModal(false);
+    }
+</script>
+
+</body>
+</html>
